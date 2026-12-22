@@ -1,0 +1,159 @@
+
+{
+    "info": {
+        "name": "Testes API Raizes do Nordeste",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Carregar dados",
+            "request": {
+                "method": "POST",
+                "url": "http://127.0.0.1:8000/seed"
+            }
+        },
+        {
+            "name": "Login correto",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n \"email\": \"joao.cliente@exemplo.com\",\n \"senha\": \"senha_segura_123\"\n}"
+                },
+                "url": "http://127.0.0.1:8000/auth/login"
+            }
+        },
+        {
+            "name": "Login com senha errada",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n \"email\": \"joao.cliente@exemplo.com\",\n \"senha\": \"errada\"\n}"
+                },
+                "url": "http://127.0.0.1:8000/auth/login"
+            }
+        },
+        {
+            "name": "Pedido pelo totem",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n \"unidadeId\": 1,\n \"canalPedido\": \"TOTEM\",\n \"clienteId\": 1,\n \"itens\": [{\"produtoId\": 1, \"quantidade\": 2}],\n \"formaPagamento\": \"PIX\"\n}"
+                },
+                "url": "http://127.0.0.1:8000/pedidos"
+            }
+        },
+        {
+            "name": "Pedido pelo app",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n \"unidadeId\": 1,\n \"canalPedido\": \"APP\",\n \"clienteId\": 1,\n \"itens\": [{\"produtoId\": 1, \"quantidade\": 1}],\n \"formaPagamento\": \"CARTAO_CREDITO\"\n}"
+                },
+                "url": "http://127.0.0.1:8000/pedidos"
+            }
+        },
+        {
+            "name": "Pedido sem canal",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n \"unidadeId\": 1,\n \"clienteId\": 1,\n \"itens\": [{\"produtoId\": 1, \"quantidade\": 1}],\n \"formaPagamento\": \"PIX\"\n}"
+                },
+                "url": "http://127.0.0.1:8000/pedidos"
+            }
+        },
+        {
+            "name": "Produto sem estoque",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n \"unidadeId\": 1,\n \"canalPedido\": \"BALCAO\",\n \"clienteId\": 1,\n \"itens\": [{\"produtoId\": 2, \"quantidade\": 1}],\n \"formaPagamento\": \"DINHEIRO\"\n}"
+                },
+                "url": "http://127.0.0.1:8000/pedidos"
+            }
+        },
+        {
+            "name": "Ver pedidos do totem",
+            "request": {
+                "method": "GET",
+                "url": "http://127.0.0.1:8000/pedidos?canalPedido=TOTEM"
+            }
+        },
+        {
+            "name": "Aprovar pagamento",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n \"pedidoId\": 1,\n \"resultadoMock\": \"APROVADO\",\n \"metodo\": \"PIX\"\n}"
+                },
+                "url": "http://127.0.0.1:8000/pagamentos/mock"
+            }
+        },
+        {
+            "name": "Recusar pagamento",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n \"pedidoId\": 2,\n \"resultadoMock\": \"RECUSADO\",\n \"metodo\": \"CARTAO_CREDITO\"\n}"
+                },
+                "url": "http://127.0.0.1:8000/pagamentos/mock"
+            }
+        }
+    ]
+}
