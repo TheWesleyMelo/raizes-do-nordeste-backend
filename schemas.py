@@ -1,50 +1,52 @@
-"""
-Validacoes de contratos de entrada e saida da API (Pydantic).
-Tratamento de tipos e padronizacao do formato de erro corporativo.
-"""
 
-from pydantic import BaseModel, EmailStr
-from typing import List, Optional
 from datetime import datetime
-from models import CanalVendaEnum, EstadoPedidoEnum
+from pydantic import BaseModel, EmailStr, Field
 
-# Formato uniforme para tratamento de excecoes
-class ErroPadronizado(BaseModel):
+from models import CanalVenda, StatusPedido
+
+
+class Erro(BaseModel):
     error: str
     message: str
-    details: list = []
+    details: list = Field(default_factory=list)
     timestamp: datetime
     path: str
 
-class LoginEntrada(BaseModel):
+
+class Login(BaseModel):
     email: EmailStr
     senha: str
 
-class TokenSaida(BaseModel):
+
+class Token(BaseModel):
     accessToken: str
     tokenType: str
     usuario: dict
 
-class SubItemPedidoEntrada(BaseModel):
-    produtoId: int
-    quantidade: int
 
-class CriarPedidoEntrada(BaseModel):
+class ItemPedido(BaseModel):
+    produtoId: int
+    quantidade: int = Field(gt=0)
+
+
+class CriarPedido(BaseModel):
     unidadeId: int
-    canalPedido: CanalVendaEnum # Campo obrigatorio da disciplina
-    clienteId: Optional[int] = None
-    itens: List[SubItemPedidoEntrada]
+    canalPedido: CanalVenda
+    clienteId: int | None = None
+    itens: list[ItemPedido]
     formaPagamento: str
 
-class PedidoResposta(BaseModel):
+
+class RespostaPedido(BaseModel):
     pedidoId: int
     unidadeId: int
-    canalPedido: CanalVendaEnum
-    status: EstadoPedidoEnum
+    canalPedido: CanalVenda
+    status: StatusPedido
     total: float
     criadoEm: datetime
 
-class ProcessarMockEntrada(BaseModel):
+
+class PagamentoMock(BaseModel):
     pedidoId: int
-    resultadoMock: str  # "APROVADO" ou "RECUSADO"
-    metodo: Optional[str] = "PIX"
+    resultadoMock: str
+    metodo: str | None = "PIX"

@@ -1,24 +1,23 @@
-"""
-Configuracao de conexao com o banco de dados SQLite local.
-Projeto Multidisciplinar - Trilha Back-End
-Rede Raizes do Nordeste
-"""
 
 from sqlalchemy import create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
-# Persistencia local via arquivo para facilitar a execucao pelo avaliador
+# arquivo do banco
 ARQUIVO_BANCO = "sqlite:///./raizes_nordeste.db"
 
 motor_db = create_engine(
-    ARQUIVO_BANCO, 
+    ARQUIVO_BANCO,
     connect_args={"check_same_thread": False}
 )
 
-SessaoLocal = sessionmaker(autocommit=False, autoflush=False, bind=motor_db)
+SessaoLocal = sessionmaker(bind=motor_db, autoflush=False)
 
-BaseModel = declarative_base()
 
+class BaseModel(DeclarativeBase):
+    pass
+
+
+# abre a sessao e fecha quando termina
 def obter_sessao():
     db = SessaoLocal()
     try:
